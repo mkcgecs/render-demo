@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tool condition</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 20px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .form-container input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        .form-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            font-size: 1.5em;
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Machine failure Prediction</h2>
+        <!-- The form action is set to '/predict' and uses the POST method -->
+        <form action="/predict" method="post">
+            
+            <!-- Feature 1: Label and Input properly linked via 'for' and 'id' -->
+            <label for="Air Temperature [K]">Air Temperature [K]:</label>
+            <input type="number" id="Air Temperature [K]" step="any" name="Air Temperature [K]" required>
+
+            <!-- Feature 2: Label and Input properly linked -->
+            <label for="Process Temperature [K]">Process Temperature [K]:</label>
+            <input type="number" id="Process Temperature [K]" step="any" name="Process Temperature [K]" required>
+            
+            <!-- Feature 3: Corrected the label 'for' attribute to match 'feature3' -->
+            <label for="Rotational speed [rpm]">Rotational speed [rpm]:</label>
+            <input type="number" id="Rotational speed [rpm]" step="any" name="Rotational speed [rpm]" required>
+
+            <!-- Feature 4: Corrected the label 'for' attribute to match 'feature4' -->
+            <label for="Torque [Nm]">Torque [Nm]:</label>
+            <input type="number" id="Torque [Nm]" step="any" name="Torque [Nm]" required>
+
+            <!-- Feature 5: Corrected the label 'for' attribute to match 'feature5' -->
+            <label for="Tool wear [min]">Tool wear [min]:</label>
+            <input type="number" id="Tool wear [min]" step="any" name="Tool wear [min]" required>
+            <input type="submit" value="Predict">
+        </form>
+        {% if prediction_text %}
+        <div class="Machine failure">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
